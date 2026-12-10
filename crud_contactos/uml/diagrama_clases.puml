@@ -1,0 +1,131 @@
+@startuml
+title Diagrama de Clases — CRUD de Contactos (Actividad 6)
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontSize 13
+skinparam classFontSize 14
+skinparam packageFontSize 13
+skinparam nodesep 25
+skinparam ranksep 30
+skinparam class {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    ArrowColor #334155
+    HeaderBackgroundColor #E2E8F0
+}
+
+package "contactos" {
+
+    class Principal {
+        + {static} main(args: String[]): void
+    }
+
+    class VentanaPrincipal {
+        - archivoContactos: ArchivoContactos
+        - txtNombre: JTextField
+        - txtTelefono: JTextField
+        - btnCreate: JButton
+        - btnRead: JButton
+        - btnUpdate: JButton
+        - btnDelete: JButton
+        - btnLimpiar: JButton
+        - modeloTabla: DefaultTableModel
+        - tablaContactos: JTable
+        - lblEstado: JLabel
+        - nombreSeleccionado: String
+        + VentanaPrincipal()
+        + VentanaPrincipal(archivoContactos: ArchivoContactos)
+        - registrarEventos(): void
+        - cargarTablaInicial(): void
+        - accionCreate(): void
+        - accionRead(): void
+        - accionUpdate(): void
+        - accionDelete(): void
+        - actualizarTabla(contactos: List<Contacto>): void
+        - seleccionarEnTabla(nombre: String): void
+        - limpiarFormulario(): void
+        - manejarArchivoCorrupto(ex: ArchivoCorruptoException): void
+        # confirmarEliminacion(contacto: Contacto): boolean
+        # mostrarInfo(titulo: String, mensaje: String): void
+        # mostrarAdvertencia(titulo: String, mensaje: String): void
+        # mostrarError(titulo: String, mensaje: String): void
+    }
+
+    class ArchivoContactos {
+        + {static} ARCHIVO_POR_DEFECTO: String = "friendsContact.txt"
+        - rutaArchivo: Path
+        - bloqueo: Object
+        + ArchivoContactos()
+        + ArchivoContactos(rutaArchivo: Path)
+        + getRutaArchivo(): Path
+        + leerTodos(): List<Contacto>
+        + buscarPorNombre(nombre: String): Optional<Contacto>
+        + crear(nuevo: Contacto): void
+        + actualizar(nombreOriginal: String, actualizado: Contacto): void
+        + actualizar(nombre: String, nuevoTelefono: String): void
+        + eliminar(nombre: String): void
+        - verificarDestinoEscribible(destino: Path): void
+        - escribirAtomico(contactos: List<Contacto>): void
+    }
+
+    class Contacto {
+        + {static} DELIMITADOR: String = "!"
+        - {static} PATRON_TELEFONO: Pattern
+        - nombre: String
+        - telefono: String
+        + Contacto(nombre: String, telefono: String)
+        + {static} validarNombre(nombre: String): String
+        + {static} validarTelefono(telefono: String): String
+        + {static} normalizarNombreClave(nombre: String): String
+        + {static} desdeLineaArchivo(linea: String, numeroLinea: int): Contacto
+        + getNombre(): String
+        + getTelefono(): String
+        + aLineaArchivo(): String
+        + equals(obj: Object): boolean
+        + hashCode(): int
+        + toString(): String
+    }
+
+    class ContactoException {
+        + ContactoException(mensaje: String)
+        + ContactoException(mensaje: String, causa: Throwable)
+    }
+
+    class ArchivoCorruptoException {
+        - numeroLinea: int
+        + ArchivoCorruptoException(numeroLinea: int, detalle: String)
+        + getNumeroLinea(): int
+    }
+}
+
+package "JDK / Swing" {
+    class "javax.swing.JFrame" as JFrame
+    interface "java.awt.event.ActionListener" as ActionListener
+    interface "javax.swing.event.ListSelectionListener" as ListSelectionListener
+    class "java.lang.Exception" as Exception
+}
+
+' Disposición horizontal en 3 bloques equilibrados
+Principal -down..> VentanaPrincipal : instancia en EDT
+JFrame <|-down- VentanaPrincipal
+ActionListener <.down. VentanaPrincipal : registra botones
+ListSelectionListener <.down. VentanaPrincipal : observa tabla
+
+VentanaPrincipal o-right- "1" ArchivoContactos : utiliza
+VentanaPrincipal .right.> Contacto : gestiona
+ArchivoContactos -down..> Contacto : persiste y lee
+
+ArchivoContactos .right.> ContactoException : lanza
+ArchivoContactos .right.> ArchivoCorruptoException : lanza
+Contacto .right.> ContactoException : lanza
+Contacto .right.> ArchivoCorruptoException : lanza
+VentanaPrincipal ..> ContactoException : captura
+VentanaPrincipal ..> ArchivoCorruptoException : captura
+
+Exception <|-down- ContactoException
+ContactoException <|-down- ArchivoCorruptoException
+
+@enduml

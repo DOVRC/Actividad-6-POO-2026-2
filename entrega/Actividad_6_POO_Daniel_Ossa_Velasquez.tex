@@ -1,0 +1,444 @@
+% !TeX program = xelatex
+% Actividad 6 — Programación Orientada a Objetos (2026-2)
+% Daniel Ossa Velásquez
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{pdflscape}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{calc}
+\usepackage{parskip}
+\usepackage{needspace}
+
+% Tipografía académica (fuentes del sistema Windows)
+\setmainfont{Cambria}[
+  Ligatures=TeX,
+  BoldFont=Cambria Bold,
+  ItalicFont=Cambria Italic,
+  BoldItalicFont=Cambria Bold Italic
+]
+\setsansfont{Calibri}[
+  Scale=MatchLowercase,
+  BoldFont=Calibri Bold
+]
+\setmonofont{Consolas}[
+  Scale=0.86,
+  Ligatures=NoCommon
+]
+
+\definecolor{codebg}{RGB}{248,248,246}
+\definecolor{codeframe}{RGB}{210,210,205}
+\definecolor{keyword}{RGB}{25,55,95}
+\definecolor{comment}{RGB}{90,100,90}
+\definecolor{string}{RGB}{110,50,40}
+\definecolor{rulegray}{RGB}{120,120,120}
+\definecolor{unalgold}{RGB}{120,100,40}
+
+% Etiquetas en español (compatibles con caption / listings)
+\renewcommand{\lstlistingname}{Código}
+\addto\captionsspanish{%
+  \renewcommand{\figurename}{Figura}%
+  \renewcommand{\tablename}{Tabla}%
+}
+
+\lstdefinestyle{java}{
+  language=Java,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\fontsize{7.8}{9.2}\selectfont,
+  keywordstyle=\color{keyword}\bfseries,
+  commentstyle=\color{comment}\itshape,
+  stringstyle=\color{string},
+  numbers=left,
+  numberstyle=\ttfamily\fontsize{6.8}{8.4}\selectfont\color{rulegray},
+  numbersep=6pt,
+  frame=single,
+  rulecolor=\color{codeframe},
+  framesep=4pt,
+  breaklines=true,
+  breakatwhitespace=true,
+  showstringspaces=false,
+  tabsize=2,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=1.2em,
+  framexleftmargin=1.0em,
+  morekeywords={override,var},
+  aboveskip=0.35em,
+  belowskip=0.4em,
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+    {¿}{{?`}}1 {¡}{{!`}}1 {—}{{---}}1
+}
+\lstset{style=java}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,sf},
+  labelsep=period,
+  skip=4pt
+}
+
+\titleformat{\section}
+  {\sffamily\LARGE\bfseries\color{black}}
+  {\thesection.}{0.6em}{}
+  [\vspace{-0.35em}{\color{rulegray}\titlerule[0.4pt]}\vspace{0.45em}]
+\titleformat{\subsection}
+  {\sffamily\large\bfseries}
+  {\thesubsection}{0.55em}{}
+
+\titlespacing*{\section}{0pt}{0.95em}{0.45em}
+\titlespacing*{\subsection}{0pt}{0.7em}{0.25em}
+
+\setlist[itemize]{leftmargin=1.35em,itemsep=0.12em,topsep=0.18em}
+\setlist[enumerate]{leftmargin=1.45em,itemsep=0.18em,topsep=0.18em}
+\setstretch{1.04}
+\emergencystretch=2em
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize Programación Orientada a Objetos --- Actividad~6}
+\fancyhead[R]{\sffamily\footnotesize D.~Ossa Velásquez}
+\fancyfoot[C]{\sffamily\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\sffamily\footnotesize\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=unalgold,
+  citecolor=black,
+  pdftitle={Actividad 6 — POO — Daniel Ossa Velásquez},
+  pdfauthor={Daniel Ossa Velásquez},
+  pdfsubject={Interfaz Gráfica y Archivos de Texto — CRUD de Contactos (Java 21 + Swing)},
+  pdfkeywords={POO, Java 21, Swing, CRUD, Archivos de Texto, UML, UNAL}
+}
+
+% Recursos locales (recompilable de forma autocontenida desde entrega/)
+\newcommand{\asset}{assets}
+\newcommand{\githubrepo}{https://github.com/DOVRC/Actividad-6-POO-2026-2}
+\newcommand{\bloqueCodigo}[1]{\Needspace{#1\baselineskip}}
+
+\begin{document}
+
+% =====================================================================
+% PORTADA
+% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.5cm}
+
+{\sffamily\fontsize{11}{14}\selectfont Universidad Nacional de Colombia}\\[0.15em]
+{\sffamily\fontsize{11}{14}\selectfont Sede Medellín}\\[0.35em]
+{\color{rulegray}\rule{0.42\textwidth}{0.4pt}}\\[0.9em]
+
+{\sffamily\fontsize{12}{15}\selectfont Facultad de Minas}\\[0.25em]
+{\sffamily\fontsize{13}{16}\selectfont Programación Orientada a Objetos}\\[1.35em]
+
+{\sffamily\fontsize{22}{26}\selectfont\bfseries Actividad 6}\\[0.45em]
+{\sffamily\fontsize{13}{16}\selectfont Interfaz Gráfica y Archivos de Texto}\\[0.55em]
+{\sffamily\fontsize{11}{14}\selectfont Aplicación CRUD de contactos en Java~21 y Swing (\texttt{friendsContact.txt})}\\[1.6em]
+
+{\color{rulegray}\rule{0.28\textwidth}{0.35pt}}\\[1.35em]
+
+\begin{tabular}{@{}rl@{}}
+\textit{Estudiante:} & Daniel Ossa Velásquez \\[0.35em]
+\textit{Docente:} & Walter Hugo Arboleda Mazo \\[0.35em]
+\textit{Semestre:} & 2026-2 \\[0.35em]
+\textit{Valor:} & 20\,\% (1{,}25 pts por cada operación CRUD) \\[0.35em]
+\textit{Fecha:} & 11 de diciembre de 2026 \\
+\end{tabular}
+
+\vspace{1.7em}
+\begin{minipage}{0.9\textwidth}
+\centering
+\footnotesize
+Material guía: GeeksforGeeks, \textit{File Handling in Java with CRUD operations};\\
+Leonardo Bermón Angarita, \textit{Ejercicios de programación orientada a objetos con Java y UML} (2021).\\[0.65em]
+Repositorio en GitHub:\\
+\url{\githubrepo}
+\end{minipage}
+
+\vfill
+{\sffamily\small Medellín, Colombia}
+\end{center}
+\clearpage
+
+% =====================================================================
+% 1. INTRODUCCIÓN
+% =====================================================================
+\section{Introducción}
+
+Esta actividad desarrolla una aplicación de escritorio en \textbf{Java~21} y \textbf{Swing} que implementa las operaciones \textbf{Create, Read, Update y Delete} sobre un archivo de texto plano (\texttt{friendsContact.txt}) con formato de registro \texttt{Nombre!Telefono}. La solución parte del material guía de GeeksforGeeks y lo fortalece mediante una arquitectura orientada a objetos en capas, codificación UTF-8, validación estricta y protección de integridad ante fallos.
+
+El código fuente, los diagramas UML, la suite automatizada y las evidencias se encuentran disponibles en \url{\githubrepo}. La Tabla~\ref{tab:crud-pesos} resume el alcance y valoración de las cuatro operaciones (1{,}25 puntos cada una; total 5{,}00).
+
+\begin{table}[H]
+\centering
+\small
+\caption{Resumen funcional y ponderación de las operaciones CRUD implementadas.}
+\label{tab:crud-pesos}
+\begin{tabular}{@{}l c p{10.6cm}@{}}
+\toprule
+\textbf{Operación} & \textbf{Valor} & \textbf{Comportamiento implementado} \\
+\midrule
+\textbf{Create} & 1{,}25 & Valida campos, crea \texttt{friendsContact.txt} si no existe, impide duplicados por nombre (clave Unicode independiente de \texttt{Locale}) o por teléfono, persiste en UTF-8 y actualiza la tabla. \\
+\textbf{Read}   & 1{,}25 & Lee y verifica la integridad de \texttt{friendsContact.txt}; con el campo vacío lista todos los contactos en la \texttt{JTable}, y con un nombre consulta y selecciona el registro coincidente. \\
+\textbf{Update} & 1{,}25 & Identifica el contacto por selección activa en tabla o por nombre escrito, modifica teléfono o nombre sin falso conflicto propio, rechaza colisiones con terceros y usa reemplazo seguro con temporal. \\
+\textbf{Delete} & 1{,}25 & Verifica existencia, solicita confirmación previa mediante \texttt{JOptionPane}, elimina únicamente el registro indicado (incluyendo el último contacto) y actualiza archivo y tabla. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+% 2. ARQUITECTURA, PERSISTENCIA Y CORRECCIONES AL MATERIAL GUÍA
+% =====================================================================
+\section{Arquitectura, persistencia y correcciones técnicas}
+
+\subsection{Organización del paquete \texttt{contactos}}
+\begin{itemize}
+  \item \texttt{Contacto}: modelo inmutable que valida \texttt{nombre} (no vacío, sin \texttt{!}, \texttt{\textbackslash r} ni \texttt{\textbackslash n}) y \texttt{telefono} como \texttt{String} numérico (\verb|^\d+$|), preservando ceros iniciales (\texttt{003001234567}). Encapsula la clave normalizada y el formato \texttt{Nombre!Telefono}.
+  \item \texttt{ContactoException} y \texttt{ArchivoCorruptoException}: excepciones controladas que separan errores de negocio de archivos con registros dañados o duplicados externos.
+  \item \texttt{ArchivoContactos}: capa de persistencia sobre \texttt{friendsContact.txt} (ruta configurable por constructor para pruebas aisladas) con UTF-8, verificación de integridad, control de solo lectura y bloqueo intra-JVM.
+  \item \texttt{VentanaPrincipal} y \texttt{Principal}: interfaz Swing (\texttt{JFrame}) con campos \textit{Nombre} y \textit{Teléfono}, botones \textit{Create}, \textit{Read}, \textit{Update}, \textit{Delete} y \textit{Limpiar}, tabla \texttt{JTable} en \texttt{JScrollPane}, barra de estado y arranque en el EDT mediante \texttt{SwingUtilities.invokeLater}.
+\end{itemize}
+
+\subsection{Justificación de E/S en UTF-8 y reemplazo seguro con temporal}
+El material guía de GeeksforGeeks usa \texttt{RandomAccessFile} con \texttt{readLine()} y \texttt{writeBytes()}, que operan truncando cada carácter a 8~bits y corrompen tildes y la letra \texttt{ñ}. Se adoptó \texttt{java.nio.file.Files} con \texttt{BufferedReader} y \texttt{BufferedWriter} en \texttt{StandardCharsets.UTF\_8} bajo \texttt{try-with-resources}, garantizando codificación correcta y cierre seguro de recursos.
+
+En \texttt{Create}, \texttt{Update} y \texttt{Delete}, \texttt{escribirAtomico()} escribe todos los registros en un archivo temporal dentro del \textbf{mismo directorio} (\texttt{Files.\allowbreak createTempFile}) e intenta \texttt{Files.move} con \texttt{REPLACE\_\allowbreak EXISTING} y \texttt{ATOMIC\_\allowbreak MOVE}. Si el sistema de archivos lanza \texttt{AtomicMoveNotSupported\-Exception}, ejecuta el respaldo \texttt{Files.move} con \texttt{REPLACE\_\allowbreak EXISTING}. \textit{Limitación documentada:} dicho respaldo no garantiza atomicidad estricta ante un corte abrupto de energía durante el reemplazo, aunque crear el temporal en el mismo volumen permite habitualmente el movimiento atómico en NTFS/ext4; además, \texttt{finally} elimina cualquier \texttt{.tmp} residual.
+
+\subsection{Correcciones aplicadas respecto al artículo guía de GeeksforGeeks}
+\begin{enumerate}
+  \item \textbf{Defectos estructurales del código base:} se corrigieron comparaciones de \texttt{String} con \texttt{==}, la variable no declarada \texttt{inputName}, el bloque \texttt{catch} mal ubicado en \texttt{DisplayFriends} y los cierres manuales inseguros.
+  \item \textbf{Normalización Unicode NFC independiente de \texttt{Locale}:} \texttt{Contacto.\allowbreak normalizarNombreClave()} aplica \texttt{Normalizer.Form.NFC} y doble plegado con \texttt{Locale.ROOT} (\texttt{toUpperCase} y \texttt{toLowerCase}), usado de forma única en \texttt{equals()}, \texttt{hashCode()} y en \texttt{ArchivoContactos}; preserva dicho contrato en configuraciones como \texttt{tr-TR} (\texttt{Ibrahim}/\texttt{ibrahim}) y unifica secuencias NFC/NFD (\texttt{Sofía}).
+  \item \textbf{Validación multiplataforma de permisos de escritura:} antes de modificar un archivo existente, \texttt{verificarDestinoEscribible} comprueba si el destino es directorio, el atributo DOS \texttt{isReadOnly()} en Windows y los permisos POSIX junto con \texttt{Files.isWritable()} en Unix, lanzando \texttt{IOException} sin alterar el original.
+  \item \textbf{Integridad ante archivos corruptos:} \texttt{leerTodos()} detecta líneas sin \texttt{!}, con varios \texttt{!}, campos inválidos o duplicados internos (nombre/teléfono) alterados externamente, lanzando \texttt{ArchivoCorrupto\-Exception} sin sobrescribir datos.
+  \item \textbf{Alcance de concurrencia:} \texttt{synchronized (bloqueo)} serializa hilos concurrentes \textbf{dentro de la misma instancia/JVM}, no entre procesos externos del sistema operativo.
+  \item \textbf{Sincronización de selección de tabla tras búsquedas fallidas:} al refrescar la tabla o tras un \texttt{Read} sin coincidencias, se limpia la selección visual de \texttt{tablaContactos} y se asigna \texttt{nombreSeleccionado = null}, impidiendo que un \texttt{Update} posterior con un nombre inexistente sobrescriba un registro seleccionado previamente.
+\end{enumerate}
+
+% =====================================================================
+% 3. FRAGMENTOS CLAVE DE CÓDIGO JAVA
+% =====================================================================
+\Needspace{10\baselineskip}
+\section{Fragmentos auténticos de la implementación}
+
+\begin{lstlisting}[caption={Normalización canónica y deserialización estricta (\texttt{Contacto.java}).},label={lst:contacto-norm}]
+public static String normalizarNombreClave(String nombre) {
+    if (nombre == null) { return ""; }
+    return Normalizer.normalize(nombre.trim(), Normalizer.Form.NFC)
+            .toUpperCase(Locale.ROOT).toLowerCase(Locale.ROOT);
+}
+public static Contacto desdeLineaArchivo(String linea, int numLinea) throws ArchivoCorruptoException {
+    int idx = linea.indexOf(DELIMITADOR);
+    if (idx == -1) { throw new ArchivoCorruptoException(numLinea, "falta '!'."); }
+    if (linea.indexOf(DELIMITADOR, idx + 1) != -1) {
+        throw new ArchivoCorruptoException(numLinea, "contiene más de un '!'.");
+    }
+    try { return new Contacto(linea.substring(0, idx), linea.substring(idx + 1)); }
+    catch (ContactoException e) { throw new ArchivoCorruptoException(numLinea, e.getMessage()); }
+}
+\end{lstlisting}
+
+\bloqueCodigo{28}
+\begin{lstlisting}[caption={Verificación de solo lectura y escritura temporal segura (\texttt{ArchivoContactos.java}).},label={lst:escritura-atomica}]
+private void verificarDestinoEscribible(Path destino) throws IOException {
+    if (!Files.exists(destino)) { return; }
+    if (Files.isDirectory(destino)) { throw new IOException("Destino es directorio: " + destino); }
+    DosFileAttributeView dos = Files.getFileAttributeView(destino, DosFileAttributeView.class);
+    if (dos != null && dos.readAttributes().isReadOnly()) {
+        throw new IOException("El archivo de contactos está en modo solo lectura.");
+    }
+    PosixFileAttributeView posix = Files.getFileAttributeView(destino, PosixFileAttributeView.class);
+    if (posix != null) {
+        Set<PosixFilePermission> p = posix.readAttributes().permissions();
+        boolean w = p.contains(PosixFilePermission.OWNER_WRITE)
+                || p.contains(PosixFilePermission.GROUP_WRITE)
+                || p.contains(PosixFilePermission.OTHERS_WRITE);
+        if (!w || !Files.isWritable(destino)) { throw new IOException("Solo lectura."); }
+    } else if (!Files.isWritable(destino)) { throw new IOException("Solo lectura."); }
+}
+private void escribirAtomico(List<Contacto> contactos) throws IOException {
+    Path destino = rutaArchivo.toAbsolutePath().normalize();
+    verificarDestinoEscribible(destino);
+    Path temp = Files.createTempFile(destino.getParent(), "friendsContact_", ".tmp");
+    try {
+        try (BufferedWriter w = Files.newBufferedWriter(temp, StandardCharsets.UTF_8)) {
+            for (Contacto c : contactos) { w.write(c.aLineaArchivo()); w.newLine(); }
+        }
+        try { Files.move(temp, destino, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE); }
+        catch (AtomicMoveNotSupportedException e) { Files.move(temp, destino, StandardCopyOption.REPLACE_EXISTING); }
+    } finally { Files.deleteIfExists(temp); }
+}
+\end{lstlisting}
+
+\bloqueCodigo{14}
+\begin{lstlisting}[caption={Resolución sincronizada en \texttt{accionUpdate()} (\texttt{VentanaPrincipal.java}).},label={lst:ventana-update}]
+private void accionUpdate() {
+    try {
+        Contacto actualizado = new Contacto(txtNombre.getText(), txtTelefono.getText());
+        int fila = tablaContactos.getSelectedRow();
+        String objetivo = (fila >= 0 && nombreSeleccionado != null && !nombreSeleccionado.isBlank())
+                ? nombreSeleccionado : actualizado.getNombre();
+        archivoContactos.actualizar(objetivo, actualizado);
+        actualizarTabla(archivoContactos.leerTodos());
+        nombreSeleccionado = actualizado.getNombre();
+        seleccionarEnTabla(actualizado.getNombre());
+        setEstado("Contacto '" + actualizado.getNombre() + "' actualizado correctamente.");
+        mostrarInfo("Update", "Contacto actualizado correctamente.");
+    } catch (ArchivoCorruptoException ex) { manejarArchivoCorrupto(ex);
+    } catch (ContactoException ex) { mostrarAdvertencia("No se pudo actualizar", ex.getMessage());
+    } catch (IOException ex) { mostrarError("Error de escritura", ex.getMessage()); }
+}
+\end{lstlisting}
+
+% =====================================================================
+% 4. DIAGRAMAS UML (VECTORIALES)
+% =====================================================================
+\begin{landscape}
+\pagestyle{empty}
+\section{Diagramas UML}
+\vspace{-0.4em}
+\begin{center}
+  \captionsetup{hypcap=false}
+  \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{\asset/diagrama_clases.pdf}\\[0.2em]
+  \captionof{figure}{Diagrama de clases vectorial del paquete \texttt{contactos} y sus relaciones con Swing, eventos y excepciones.}
+  \label{fig:uml-clases}
+\end{center}
+\end{landscape}
+\pagestyle{fancy}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.90\textwidth,height=0.62\textheight,keepaspectratio]{\asset/casos_uso.pdf}
+  \caption{Diagrama de casos de uso vectorial del sistema de gestión de contactos (CRUD).}
+  \label{fig:uml-casos}
+\end{figure}
+
+El diagrama de casos de uso (Figura~\ref{fig:uml-casos}) sintetiza las cinco interacciones directas del usuario sobre el archivo \texttt{friendsContact.txt}: \textbf{CU-01} (\textit{Create}) y \textbf{CU-04} (\textit{Update}) incluyen la validación de formato y unicidad de nombre/teléfono; \textbf{CU-02} y \textbf{CU-03} (\textit{Read}) cubren tanto la consulta puntual por nombre como el listado completo en la tabla; \textbf{CU-05} (\textit{Delete}) incluye confirmación previa antes de modificar el archivo; y todas las operaciones extienden hacia la notificación controlada de errores de integridad o de acceso (archivos corruptos o en modo solo lectura).
+
+% =====================================================================
+% 5. EVIDENCIAS DE INTERFAZ GRÁFICA
+% =====================================================================
+\clearpage
+\section{Evidencias de ejecución de la interfaz gráfica}
+
+Las Figuras~\ref{fig:ev-create} a~\ref{fig:ev-delete} muestran las capturas reales de la aplicación Swing sobre fondo neutro, verificando \textit{Create}, \textit{Read}, \textit{Update} (teléfono actualizado a \texttt{3150001122}) y \textit{Delete}, preservando ceros iniciales y UTF-8 español.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.51\textwidth]{\asset/01_create.png}
+  \caption{Operación \textbf{Create}: registro de \textit{Sofía Muñoz} (\texttt{003001234567}) y \textit{Andrés Pérez} (\texttt{3109876543}).}
+  \label{fig:ev-create}
+\end{figure}
+
+\vspace{-0.3em}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.51\textwidth]{\asset/02_read.png}
+  \caption{Operación \textbf{Read}: lectura completa de \texttt{friendsContact.txt} mostrando los dos registros almacenados.}
+  \label{fig:ev-read}
+\end{figure}
+
+\clearpage
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{\asset/03_update.png}
+  \caption{Operación \textbf{Update}: teléfono de \textit{Andrés Pérez} actualizado a \texttt{3150001122} preservando a \textit{Sofía Muñoz}.}
+  \label{fig:ev-update}
+\end{figure}
+
+\vspace{0.2em}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\textwidth]{\asset/04_delete.png}
+  \caption{Operación \textbf{Delete}: eliminación confirmada de \textit{Andrés Pérez}, conservando intacto a \textit{Sofía Muñoz}.}
+  \label{fig:ev-delete}
+\end{figure}
+
+% =====================================================================
+% 6. VERIFICACIÓN Y PRUEBAS AUTOMATIZADAS
+% =====================================================================
+\clearpage
+\section{Verificación y resultados de pruebas}
+
+La suite automatizada \texttt{PruebaArchivoContactos.java} (OpenJDK~21.0.12.1) obtuvo \textbf{23/23 pruebas aprobadas} (0 fallos, 0 omitidos) cubriendo modelo, persistencia, multiproceso JVM y eventos Swing en EDT (Tabla~\ref{tab:pruebas}).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\caption{Resultados reales de la suite de pruebas automatizadas (\texttt{PruebaArchivoContactos}, JDK~21).}
+\label{tab:pruebas}
+\begin{tabular}{@{}l l p{10.5cm} c@{}}
+\toprule
+\textbf{ID} & \textbf{Categoría} & \textbf{Escenario verificado} & \textbf{Estado} \\
+\midrule
+TC-01 & Persistencia & Creación automática de \texttt{friendsContact.txt} desde archivo inexistente & PASS \\
+TC-02 & Persistencia & Creación secuencial de múltiples contactos en formato \texttt{Nombre!Telefono} & PASS \\
+TC-03 & Persistencia & Lectura total, búsqueda por nombre y consulta de registro inexistente & PASS \\
+TC-04 & Persistencia & Rechazo de contacto duplicado por nombre (insensible a mayúsculas) & PASS \\
+TC-05 & Persistencia & Rechazo de contacto duplicado por número telefónico & PASS \\
+TC-06 & Persistencia & Actualización sin falso conflicto propio, preservando otros y rechazando colisiones & PASS \\
+TC-07 & Persistencia & Eliminación de contacto intermedio conservando intactos los demás & PASS \\
+TC-08 & Persistencia & Eliminación del último contacto dejando el archivo vacío y consistente & PASS \\
+TC-09 & Persistencia & Persistencia real al instanciar un nuevo \texttt{ArchivoContactos} & PASS \\
+TC-10 & Persistencia & Caracteres españoles en UTF-8 (tildes y letra \texttt{ñ}) & PASS \\
+TC-11 & Modelo & Conservación de ceros iniciales en teléfono (\texttt{003001234567}) & PASS \\
+TC-12 & Modelo & Validación de entradas (rechazo de \texttt{!}, saltos de línea, vacíos y letras) & PASS \\
+TC-13 & Persistencia & Detección de archivo corrupto por formato inválido sin sobrescribir datos & PASS \\
+TC-14 & Persistencia & Ausencia de archivos temporales \texttt{.tmp} residuales tras operaciones CRUD & PASS \\
+TC-15 & Persistencia & Detección de duplicados internos (nombre/teléfono) en archivo alterado & PASS \\
+TC-16 & Persistencia & Validación multiplataforma de solo lectura (DOS/POSIX) lanzando \texttt{IOException} & PASS \\
+TC-17 & Persistencia & Concurrencia sincronizada entre 6 hilos dentro de la misma JVM & PASS \\
+TC-18 & Multiproceso & Persistencia entre dos subprocesos \texttt{java} sucesivos (\texttt{ProcessBuilder}) & PASS \\
+TC-19 & Swing-EDT & Create, rechazo de duplicados, Update y cancelación/confirmación de Delete & PASS \\
+TC-20 & Persistencia & Fallo de escritura reproducible independiente del SO (destino directorio) & PASS \\
+TC-21 & Modelo & Regresión de normalización Unicode NFC independiente de \texttt{Locale} (\texttt{tr-TR}, \texttt{en-US}, \texttt{es-CO}) & PASS \\
+TC-22 & Swing-EDT & Sincronización de selección tras \texttt{Read} inexistente impidiendo sobrescritura en \texttt{Update} & PASS \\
+TC-23 & Swing-EDT & Actualización legítima de nombre y teléfono de un contacto seleccionado & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+% 7. CONCLUSIONES Y REFERENCIAS
+% =====================================================================
+\Needspace{10\baselineskip}
+\section{Conclusiones y referencias}
+
+La aplicación satisface integralmente los requisitos de la Actividad~6, ofreciendo una interfaz Swing robusta sobre el formato \texttt{Nombre!Telefono} y corrigiendo las limitaciones del código guía mediante UTF-8, reemplazo temporal seguro, normalización Unicode independiente de \texttt{Locale}, control de integridad y 23 pruebas automatizadas aprobadas.
+
+\paragraph{Referencias bibliográficas.}
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.18em,topsep=0.2em]
+  \item GeeksforGeeks. (2025). \textit{File Handling in Java with CRUD operations}. \url{https://www.geeksforgeeks.org/file-handling-in-java-with-crud-operations/}
+  \item Bermón Angarita, L. (2021). \textit{Ejercicios de programación orientada a objetos con Java y UML}. Universidad Nacional de Colombia.
+  \item Oracle Corporation. (2024). \textit{Java Platform, Standard Edition 21 API Specification} (\texttt{java.nio.file}, \texttt{java.text.\allowbreak Normalizer}, \texttt{javax.swing}).\\
+  \url{https://docs.oracle.com/en/java/javase/21/docs/api/}
+\end{enumerate}
+
+\end{document}

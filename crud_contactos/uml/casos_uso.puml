@@ -1,0 +1,60 @@
+@startuml
+title Diagrama de Casos de Uso — Gestión de Contactos (Actividad 6)
+
+left to right direction
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam packageStyle rectangle
+skinparam defaultFontSize 13
+skinparam usecaseFontSize 13
+skinparam actorFontSize 13
+skinparam nodesep 25
+skinparam ranksep 30
+skinparam usecase {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    ArrowColor #334155
+}
+skinparam actor {
+    BackgroundColor #E2E8F0
+    BorderColor #334155
+}
+
+actor "Usuario" as Usuario
+actor "Archivo de Contactos\n(friendsContact.txt)" as Archivo
+
+rectangle "Sistema de Gestión de Contactos (CRUD)" {
+    usecase "CU-01\nCrear contacto\n(Create)" as UC_Create
+    usecase "CU-02\nConsultar contacto\n(Read)" as UC_Read
+    usecase "CU-03\nListar contactos\n(Read)" as UC_List
+    usecase "CU-04\nActualizar contacto\n(Update)" as UC_Update
+    usecase "CU-05\nEliminar contacto\n(Delete)" as UC_Delete
+
+    usecase "Validar datos y\nunicidad del contacto" as UC_Validar
+    usecase "Confirmar eliminación" as UC_Confirmar
+    usecase "Notificar error de\nintegridad o acceso" as UC_Error
+}
+
+Usuario --> UC_Create
+Usuario --> UC_Read
+Usuario --> UC_List
+Usuario --> UC_Update
+Usuario --> UC_Delete
+
+UC_Create ..> UC_Validar : <<include>>
+UC_Update ..> UC_Validar : <<include>>
+UC_Delete ..> UC_Confirmar : <<include>>
+
+UC_Read <.. UC_Error : <<extend>>
+UC_List <.. UC_Error : <<extend>>
+UC_Create <.. UC_Error : <<extend>>
+UC_Update <.. UC_Error : <<extend>>
+UC_Delete <.. UC_Error : <<extend>>
+
+UC_Create --> Archivo
+UC_Read --> Archivo
+UC_List --> Archivo
+UC_Update --> Archivo
+UC_Delete --> Archivo
+
+@enduml

@@ -1,0 +1,13 @@
+out/
+*.class
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.eps
+*.zip
+.DS_Store
+Thumbs.db
